@@ -114,10 +114,11 @@
   <div class="title"><h1>DENKO’s 🏠</h1><span>전용 53.79㎡ · 방3 욕실2</span></div>
   <div class="styles" id="styles">
     <span>스타일</span>
-    <button class="sty on" data-s="scandi">캐주얼</button>
+    <button class="sty" data-s="scandi">캐주얼</button>
     <button class="sty" data-s="lux">럭셔리</button>
     <button class="sty" data-s="family">패밀리</button>
     <button class="sty" data-s="hiphop">힙합</button>
+    <button class="sty on" data-s="star">⭐️</button>
   </div>
   <div class="viewrow">
     <label for="viewSel">보기</label>
@@ -218,7 +219,7 @@
     <h4><i></i>방 3개 역할 나누기</h4>
     <ul>
       <li><b>안방(작은 방, 약 2.4×3.4m)</b>: 방 폭이 침대 길이와 비슷해 머리는 창 쪽 벽에 둡니다(서남쪽). 창턱보다 낮은 수납 헤드보드, 왼쪽 벽에 붙인 퀸 침대(오른쪽 통로 약 0.8m), 협탁 1개, 발치 쪽 낮은 서랍장. 창에는 암막 롤스크린과 단열 필름을 붙입니다.</li>
-      <li><b>멀티방(큰 방, 약 3.6×4.0m)</b>: 오른쪽 사선 벽에 4인용 소파(W2750), 맞은편 왼쪽 벽에 전동 스크린(약 90인치)과 천장 프로젝터, 욕실 쪽 벽에 2인용 데스크(W1800)와 책장, 창 아래 화장대와 서랍장, 창쪽 구석 청소도구 키큰장(맨 아래 로봇청소기 집).</li>
+      <li><b>멀티방(큰 방, 약 3.6×4.0m)</b>: 오른쪽 사선 벽에 소파, 맞은편 왼쪽 벽에 전동 스크린(약 90인치)과 천장 프로젝터, 욕실 쪽 벽에 베이지 2인용 데스크(W1800)와 블랙 의자, 블랙·그린 책장, 소파와 창 사이에 엔드테이블(맨 아래 로봇청소기 집)과 램프, 소파와 같은 색 스툴, 스크린 아래 다크 월넛 미디어 콘솔과 사운드바, 소파 앞 천장에 LG 시네빔 큐브. 창 아래는 비워 둡니다.</li>
       <li><b>드레스룸(약 3.6×2.9m)</b>: 위·아래 벽에 일자형 시스템 행거(위 3칸, 아래 4칸), 창 아래 서랍장 2개, 가운데 바퀴 달린 아일랜드, 문 쪽 벽 전신거울.</li>
     </ul>
 
@@ -363,6 +364,8 @@ const M = {
   black: new THREE.MeshStandardMaterial({ color: '#232323', roughness: 0.4 }),
   metal: new THREE.MeshStandardMaterial({ color: '#8f8a84', roughness: 0.35, metalness: 0.6 }),
   appliance: new THREE.MeshStandardMaterial({ color: '#e6e5e2', roughness: 0.35, metalness: 0.1 }),
+  wash1: new THREE.MeshStandardMaterial({ color: '#e6e5e2', roughness: 0.35, metalness: 0.1 }),
+  wash2: new THREE.MeshStandardMaterial({ color: '#e6e5e2', roughness: 0.35, metalness: 0.1 }),
   ceramic: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.2 }),
   glass: new THREE.MeshPhysicalMaterial({ color: '#cfe4ee', roughness: 0.05, transparent: true, opacity: 0.35 }),
   frost: new THREE.MeshPhysicalMaterial({ color: '#f1f4f3', roughness: 0.55, transmission: 0, transparent: true, opacity: 0.55 }),
@@ -641,8 +644,8 @@ function lamp(parent, x, z, y0) {
 }
 {
   const g = item('스피커 + 스탠드', '스피커 W350 × H195 × D185 · 스탠드 H600',
-    '멀티방 소파 끝, 책장과의 사이에 60cm 스탠드와 스피커를 두었습니다. 맞은편 벽 스크린을 향해 있어 영화를 볼 때 소리가 화면 쪽으로 퍼집니다. 평소에는 블루투스로 음악을 틉니다.');
-  const sg = new THREE.Group(); sg.position.set(14.17, 0, 3.7); sg.rotation.y = Math.PI; g.add(sg);   // multi-room, at the sofa end, facing the screen
+    '멀티방 소파 끝에 바짝 붙여 60cm 스탠드와 스피커를 두었습니다. 맞은편 벽 스크린을 향해 있어 영화를 볼 때 소리가 화면 쪽으로 퍼집니다. 평소에는 블루투스로 음악을 틉니다.');
+  const sg = new THREE.Group(); sg.position.set(14.17, 0, 3.5); sg.rotation.y = Math.PI; g.add(sg);   // multi-room, at the sofa end, facing the screen
   box(sg, 5.42, 0.35, 0.3, 0.4, 0, 0.02, M.oakD);
   for (const [x, z] of [[5.44, 0.37], [5.68, 0.37], [5.44, 0.71], [5.68, 0.71]]) box(sg, x, z, 0.02, 0.02, 0.02, 0.56, M.black);
   box(sg, 5.42, 0.35, 0.3, 0.4, 0.58, 0.02, M.oakD);
@@ -774,39 +777,41 @@ let tabT = 0, tabTarget = 0; let tabPivot;
   }
 }
 // ================= WORKROOM (moved to the larger room; hanger + vanity kept) =================
-function taskChair(parent, x, z, rotY) {
+function taskChair(parent, x, z, rotY, mat = M.fabric2) {
   const g = new THREE.Group();
   cyl(g, 0, 0, 0.27, 0, 0.04, M.black, 0.27, 5);
   cyl(g, 0, 0, 0.025, 0.04, 0.4, M.metal);
-  box(g, -0.24, -0.23, 0.48, 0.46, 0.44, 0.07, M.fabric2);
-  box(g, -0.22, 0.2, 0.44, 0.05, 0.55, 0.5, M.fabric2);
+  box(g, -0.24, -0.23, 0.48, 0.46, 0.44, 0.07, mat);
+  box(g, -0.22, 0.2, 0.44, 0.05, 0.55, 0.5, mat);
   g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g); return g;
 }
 function deskFrame(g) {   // desk local coords (along x 6.0-7.8, back at z 0.12) -> bath-side wall, facing the window
   const o = new THREE.Group(); o.position.set(14.1, 0, 4.06); o.rotation.y = Math.PI; g.add(o); return o;
 }
 {
-  const g = item('2인용 데스크 + 의자 2개 (욕실 쪽 벽)', 'W1800 × D600 × H730 · 1인당 폭 약 0.9m',
-    '화장대가 있던 욕실 쪽 벽으로 2인용 데스크를 옮겼습니다. 왼쪽 끝은 방문이 열리는 자리를 피했고, 오른쪽 끝은 소파 앞을 막지 않도록 W1800으로 맞췄습니다. 오른쪽에는 책장이 이어집니다. 아래 서랍장 없이 다리만 두어 발밑이 넓습니다.');
+  const g = item('2인용 데스크 + 의자 2개 (욕실 쪽 벽)', 'W1800 × D600 × H730 · 베이지 상판 · 블랙 의자 2개 · 1인당 폭 약 0.9m',
+    '욕실 쪽 벽에 베이지 2인용 데스크와 블랙 의자를 두었습니다. 왼쪽 끝은 방문이 열리는 자리를 피했고, 오른쪽 끝은 소파 앞을 막지 않도록 W1800으로 맞췄습니다. 오른쪽에는 책장이 이어집니다. 아래 서랍장 없이 다리만 두어 발밑이 넓습니다.');
   const d = deskFrame(g);
-  box(d, 6.0, 0.15, 1.8, 0.6, 0.7, 0.03, M.oak);
-  for (const x0 of [6.03, 7.75]) box(d, x0, 0.18, 0.03, 0.54, 0, 0.7, M.white);
-  box(d, 6.06, 0.18, 1.69, 0.02, 0.4, 0.28, M.white);
+  const DB = new THREE.MeshStandardMaterial({ color: '#e3d8c6', roughness: 0.6 }), DB2 = new THREE.MeshStandardMaterial({ color: '#d6c9b4', roughness: 0.6 });
+  const CH = new THREE.MeshStandardMaterial({ color: '#1e1e1f', roughness: 0.7 });
+  box(d, 6.0, 0.15, 1.8, 0.6, 0.7, 0.03, DB);
+  for (const x0 of [6.03, 7.75]) box(d, x0, 0.18, 0.03, 0.54, 0, 0.7, DB2);
+  box(d, 6.06, 0.18, 1.69, 0.02, 0.4, 0.28, DB2);
   for (const cx of [6.45, 7.35]) {
     box(d, cx - 0.3, 0.19, 0.6, 0.03, 0.86, 0.36, M.black);
     cyl(d, cx, 0.24, 0.08, 0.73, 0.13, M.black, 0.02);
     box(d, cx - 0.2, 0.42, 0.4, 0.14, 0.735, 0.015, M.white2);
-    taskChair(d, cx, 1.07, 0);
+    taskChair(d, cx, 1.07, 0, CH);
   }
   lamp(d, 6.9, 0.27, 0.73);
 }
 {
-  const g = item('4인용 패브릭 소파 (오른쪽 사선 벽)', 'W2750 × D950 × H850 · 좌석 높이 430',
-    '오른쪽 사선 벽에 2,750 소파를 붙이고, 맞은편 왼쪽 벽에 스크린을 달았습니다. 소파에서 화면까지 약 3m라 90인치 화면이 알맞습니다. 창쪽 끝에서 15cm 띄워 커튼이 걸리지 않고, 반대쪽 끝과 책상 사이로 지나다닐 수 있습니다.');
+  const g = item('4인용 패브릭 소파 (오른쪽 사선 벽)', 'W2100 × D950 × H850 · 좌석 높이 430',
+    '오른쪽 사선 벽에 2,100 소파를 붙이고, 맞은편 왼쪽 벽에 소파 정면으로 스크린을 달았습니다. 소파에서 화면까지 약 3m라 90인치 화면이 알맞습니다. 창 쪽 끝에는 낮은 청소도구 수납장을 두고, 반대쪽 끝과 책상 사이로 지나다닐 수 있습니다.');
   const sf = new THREE.Group(); sf.position.set(8.95, 0, -5.83); sf.rotation.y = -Math.PI / 2; g.add(sf);
   const F = new THREE.MeshStandardMaterial({ color: '#d8cfc2', roughness: 0.95 });
   const F2 = new THREE.MeshStandardMaterial({ color: '#e6dfd4', roughness: 0.95 });
-  const x0 = 5.98, z0 = 0.1, W = 2.75, D = 0.95;
+  const x0 = 6.45, z0 = 0.1, W = 2.1, D = 0.95;
   for (const [x, z] of [[x0 + 0.05, z0 + 0.05], [x0 + W - 0.09, z0 + 0.05], [x0 + 0.05, z0 + D - 0.09], [x0 + W - 0.09, z0 + D - 0.09]]) box(sf, x, z, 0.04, 0.04, 0, 0.06, M.oakD);
   box(sf, x0, z0, W, D, 0.06, 0.22, F);
   box(sf, x0, z0, 0.18, D, 0.06, 0.56, F); box(sf, x0 + W - 0.18, z0, 0.18, D, 0.06, 0.56, F);
@@ -819,11 +824,25 @@ function deskFrame(g) {   // desk local coords (along x 6.0-7.8, back at z 0.12)
   box(sf, x0 + 0.22, z0 + 0.36, 0.42, 0.12, 0.45, 0.4, M.sage);
   box(sf, x0 + W - 0.62, z0 + 0.36, 0.42, 0.12, 0.45, 0.4, M.linen);
   box(g, 6.3, 1.0, 1.5, 1.6, 0.004, 0.012, M.rug, false);
+  // square stool in the sofa fabric
+  box(g, 7.08, 0.8, 0.45, 0.45, 0.04, 0.38, F); for (const [x, z] of [[7.1, 0.82], [7.49, 0.82], [7.1, 1.21], [7.49, 1.21]]) box(g, x, z, 0.03, 0.03, 0, 0.04, M.oakD);
 }
 {
-  const g = item('프로젝터 + 전동 스크린', '스크린 약 90인치 (W2000) · 투사 거리 약 2.5m',
-    '소파 앞 천장에 프로젝터를 달고, 맞은편 왼쪽 벽(청소도구 키큰장과 방문 사이)에 전동 스크린을 달았습니다. 소파에서 화면까지 약 3m라 90인치가 알맞습니다. 평소에는 스크린이 말려 올라가 벽이 비어 보입니다. 영화 볼 때는 암막 커튼을 칩니다.');
-  box(g, 5.31, 0.78, 0.09, 2.1, 2.25, 0.09, M.white);
+  const g = item('미디어 콘솔 (스크린 아래) + 사운드바', 'W1600 × D400 × H400 · 다크 월넛 무광 · 오픈칸 + 플랩도어 2칸',
+    '스크린 아래 왼쪽 벽에 낮은 미디어 콘솔을 두고 사운드바를 올렸습니다. 높이를 400으로 낮춰 스크린 아래 끝(약 1m)과 충분히 떨어지고, 어두운 무광 월넛이라 화면 빛이 반사되지 않으며 흰 벽 위에서 화면 아래를 묵직하게 잡아 줍니다. 가운데 오픈칸에는 셋톱박스나 게임기를, 양쪽 플랩도어 안에는 케이블과 보드게임을 넣습니다.');
+  const WN = new THREE.MeshStandardMaterial({ color: '#4a3a2e', roughness: 0.75 }), WN2 = new THREE.MeshStandardMaterial({ color: '#3d2f25', roughness: 0.8 });
+  const x0 = 5.31, z0 = 0.87, D = 0.4, W = 1.6;
+  box(g, x0, z0, D, W, 0.08, 0.32, WN);
+  box(g, x0 + D, z0 + 0.01, 0.005, 0.52, 0.1, 0.28, WN2); box(g, x0 + D, z0 + W - 0.53, 0.005, 0.52, 0.1, 0.28, WN2);   // flap doors
+  box(g, x0 + D - 0.02, z0 + 0.55, 0.022, 0.5, 0.1, 0.28, M.black);                                                       // open bay
+  for (const z of [z0 + 0.05, z0 + W - 0.07]) for (const x of [x0 + 0.04, x0 + D - 0.06]) box(g, x, z, 0.02, 0.02, 0, 0.08, M.metal);
+  box(g, x0 + 0.06, z0 + 0.36, 0.1, 0.88, 0.4, 0.065, new THREE.MeshStandardMaterial({ color: '#2b2b2c', roughness: 0.6 }));   // soundbar
+  box(g, x0 + 0.08, z0 + 0.62, 0.22, 0.3, 0.1, 0.05, M.black);                                                             // set-top box in the open bay
+}
+{
+  const g = item('LG 시네빔 큐브 + 전동 스크린', '스크린 90인치 (W2000) · 투사 거리 약 2.4m · 큐브 80×135×135',
+    'LG 시네빔 큐브는 초단초점이 아니라서 90인치를 띄우려면 화면에서 약 2.4m 떨어져야 합니다. 그래서 스크린 아래가 아니라 소파 앞쪽 천장에 작은 거치대로 매달아 소파 정면 스크린 중앙을 비춥니다. 스크린 아래 미디어 콘솔에는 사운드바를 두어 소리는 화면에서 나옵니다.');
+  box(g, 5.31, 0.62, 0.09, 2.1, 2.25, 0.09, M.white);
   const tex = canvasTex((c, s) => {
     const gr = c.createLinearGradient(0, 0, 0, s);
     gr.addColorStop(0, '#f2b880'); gr.addColorStop(0.55, '#e9876a'); gr.addColorStop(0.56, '#5a6d80'); gr.addColorStop(1, '#2d3a48');
@@ -832,70 +851,48 @@ function deskFrame(g) {   // desk local coords (along x 6.0-7.8, back at z 0.12)
     c.fillStyle = '#3c3a44'; c.beginPath(); c.moveTo(0, s * 0.58); c.lineTo(s * 0.25, s * 0.38); c.lineTo(s * 0.42, s * 0.56); c.lineTo(s * 0.58, s * 0.45); c.lineTo(s * 0.8, s * 0.58); c.fill();
   }, 256);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.125), (M.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })));
-  scr.rotation.y = Math.PI / 2; scr.position.set(5.36, 1.6, 1.83); g.add(scr);
-  box(g, 5.345, 0.81, 0.005, 2.04, 1.0, 1.21, M.black);
-  cyl(g, 7.95, 1.83, 0.012, 2.28, 0.12, M.white);
-  box(g, 7.82, 1.71, 0.26, 0.24, 2.18, 0.1, M.white);
-  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 16), M.black);
-  lens.rotation.z = Math.PI / 2; lens.position.set(7.81, 2.23, 1.83); g.add(lens);
-  const p = [7.81, 2.23, 1.83], c = [[5.365, 2.16, 0.83], [5.365, 2.16, 2.83], [5.365, 1.04, 2.83], [5.365, 1.04, 0.83]];
+  scr.rotation.y = Math.PI / 2; scr.position.set(5.36, 1.6, 1.67); g.add(scr);
+  box(g, 5.345, 0.65, 0.005, 2.04, 1.0, 1.21, M.black);
+  const silver = new THREE.MeshStandardMaterial({ color: '#c9c7c3', roughness: 0.3, metalness: 0.8 });
+  cyl(g, 7.83, 1.67, 0.04, 2.38, 0.02, M.white); cyl(g, 7.83, 1.67, 0.01, 2.2, 0.18, M.white);   // ceiling mount
+  box(g, 7.76, 1.63, 0.135, 0.08, 2.06, 0.135, silver);                                         // Qube (upside down)
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.012, 20), M.black);
+  lens.rotation.z = Math.PI / 2; lens.position.set(7.755, 2.13, 1.67); g.add(lens);
+  const p = [7.75, 2.13, 1.67], c = [[5.365, 2.16, 0.67], [5.365, 2.16, 2.67], [5.365, 1.04, 2.67], [5.365, 1.04, 0.67]];
   const v = []; for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4]; v.push(...p, ...a, ...b); }
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
   g.add(new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ color: '#fff3d6', transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })));
 }
 {
-  const g = item('화장대 (창 아래)', 'W1000 × D450 × H730 · 탁상거울 · 스툴',
-    '책상에 욕실 쪽 벽을 내주고, 비어 있는 창 아래로 화장대를 옮겼습니다. 창턱(약 1m)보다 낮아 창을 가리지 않고, 낮에는 창으로 들어오는 자연광에 화장할 수 있습니다. 벽거울 대신 접이식 탁상거울을 씁니다.');
-  const vf = new THREE.Group(); vf.position.set(14.2, 0, 4.06); vf.rotation.y = Math.PI; g.add(vf);
-  const o = new THREE.Group(); o.position.x = 0.8; vf.add(o);
-  box(o, 6.4, 3.49, 1.0, 0.45, 0.7, 0.03, M.oak);
-  box(o, 6.43, 3.51, 0.42, 0.41, 0.25, 0.45, M.white);
-  box(o, 6.46, 3.505, 0.32, 0.008, 0.4, 0.2, M.oakD); box(o, 6.46, 3.505, 0.32, 0.008, 0.27, 0.11, M.oakD);
-  box(o, 7.35, 3.51, 0.03, 0.41, 0, 0.7, M.white);
-  box(o, 6.72, 3.72, 0.36, 0.06, 0.73, 0.03, M.oak);
-  box(o, 6.74, 3.735, 0.32, 0.02, 0.76, 0.42, M.oak);
-  box(o, 6.76, 3.73, 0.28, 0.006, 0.78, 0.38, M.mirror);
-  box(o, 7.1, 3.6, 0.22, 0.18, 0.73, 0.08, M.white2);
-  cyl(o, 6.55, 3.75, 0.03, 0.73, 0.1, M.ceramic); cyl(o, 6.62, 3.66, 0.025, 0.73, 0.14, M.ceramic);
-  cyl(o, 6.9, 3.15, 0.2, 0, 0.45, M.fabric, 0.2);
+  const g = item('소파 엔드테이블 (로봇청소기 하부장) + 테이블 램프', 'W450 × D450 × H600 · 아래 로봇청소기 칸 H420 · 서랍 1단 · 오크 상판',
+    '로봇청소기 수납장을 소파 팔걸이 높이(600)의 엔드테이블로 줄였습니다. 맨 아래 칸은 로봇청소기 집이고, 그 위 얇은 서랍에는 리모컨과 충전 케이블을 넣습니다. 오크 상판에는 패브릭 갓 램프를 두어 저녁에 소파에서 책을 읽거나 영화 전후로 은은하게 켭니다.');
+  const cg = new THREE.Group(); cg.position.set(8.97, 0, -5.21); cg.rotation.y = -Math.PI / 2; g.add(cg);   // built facing +z, turned to face the room from the right wall
+  const x0 = 5.33, z0 = 0.12, W = 0.45, D = 0.45, f = z0 + D, H = 0.6;
+  box(cg, x0, z0, 0.02, D, 0, H - 0.025, M.white); box(cg, x0 + W - 0.02, z0, 0.02, D, 0, H - 0.025, M.white);
+  box(cg, x0, z0, W, 0.02, 0, H - 0.025, M.white); box(cg, x0 - 0.005, z0, W + 0.01, D + 0.01, H - 0.025, 0.025, M.oak);
+  box(cg, x0, z0, W, D, 0.42, 0.02, M.white);
+  box(cg, x0 + 0.02, z0 + 0.02, W - 0.04, D - 0.04, 0, 0.005, M.oakD, false);
+  box(cg, x0 + 0.095, z0 + 0.03, 0.26, 0.1, 0, 0.3, M.white2);                // dock
+  cyl(cg, x0 + 0.225, z0 + 0.27, 0.165, 0.01, 0.09, M.black);                  // robot
+  cyl(cg, x0 + 0.225, z0 + 0.27, 0.06, 0.1, 0.012, M.metal);
+  box(cg, x0 + 0.003, f, W - 0.006, 0.02, 0.445, 0.125, M.white);              // drawer front
+  box(cg, x0 + W / 2 - 0.06, f + 0.02, 0.12, 0.01, 0.5, 0.012, M.oak);          // drawer pull
+  // table lamp
+  cyl(g, 8.62, 0.35, 0.07, H, 0.025, M.oakD);
+  cyl(g, 8.62, 0.35, 0.009, H + 0.025, 0.3, M.metal);
+  cyl(g, 8.62, 0.35, 0.13, H + 0.27, 0.2, M.shade, 0.095);
 }
+hinged(8.385, 0.12, 0.45, -Math.PI / 2, -Math.PI, '로봇청소기 칸 문', doorMat, { y0: 0.12, h: 0.29 });
 {
-  const g = item('서랍장 (창 아래 · 화장대 오른쪽)', 'W800 × D430 × H850 · 서랍 3단',
-    '드레스룸 창 아래 서랍장과 같은 제품을 화장대 오른쪽에 붙였습니다. 창턱보다 낮아 화장대와 한 줄로 이어지고, 화장품 여분, 헤어 도구, 액세서리를 넣습니다.');
-  const vf = new THREE.Group(); vf.position.set(14.25, 0, 4.06); vf.rotation.y = Math.PI; g.add(vf);
-  const o = new THREE.Group(); o.position.x = -1.05; vf.add(o);
-  box(o, 7.45, 3.51, 0.8, 0.43, 0, 0.82, M.white);
-  for (let r = 0; r < 3; r++) box(o, 7.49, 3.505, 0.72, 0.008, 0.06 + r * 0.25, 0.22, M.oakD);
-  box(o, 7.44, 3.49, 0.82, 0.46, 0.82, 0.03, M.oak);
-  box(o, 7.6, 3.6, 0.25, 0.2, 0.85, 0.16, M.white2); plant(o, 8.1, 3.72, 0.28);
-}
-{
-  const g = item('청소도구·생활용품 키큰장 + 로봇청소기 하부장', 'W600 × D600 × H2200 · 하부 로봇청소기 칸 H420 (아래 12cm 개방)',
-    '책상 왼쪽 코너에 깊이 600 키큰장을 세웠습니다. 위 칸에는 무선청소기, 밀대, 청소포, 세제, 휴지 같은 생활용품을 넣고, 안쪽에 콘센트를 달아 무선청소기를 거치한 채 충전합니다. 맨 아래는 로봇청소기 집입니다. 평소에는 왼쪽 힌지·오른쪽 손잡이의 여닫이 문으로 가려 보이지 않고, 문 아래 12cm를 비워 두어 로봇청소기가 혼자 드나듭니다. 위 🚪 버튼으로 다른 문과 함께 열고 닫힙니다. 로봇청소기 높이(보통 9~10cm)를 확인하고, 도크 뒤에도 콘센트를 넣으세요. 창 앞쪽은 12cm 띄워 암막 커튼이 장 뒤로 지나가게 했습니다.');
-  const x0 = 5.33, z0 = 0.12, W = 0.6, D = 0.6, f = z0 + D;
-  box(g, x0, z0, 0.02, D, 0, 2.2, M.white); box(g, x0 + W - 0.02, z0, 0.02, D, 0, 2.2, M.white);
-  box(g, x0, z0, W, 0.02, 0, 2.2, M.white); box(g, x0, z0, W, D, 2.18, 0.02, M.white);
-  box(g, x0, z0, W, D, 0.42, 0.025, M.white);
-  box(g, x0 + 0.02, z0 + 0.02, W - 0.04, D - 0.04, 0, 0.005, M.oakD, false);
-  // robot + dock inside the low bay
-  box(g, x0 + 0.17, z0 + 0.03, 0.26, 0.12, 0, 0.32, M.white2);
-  cyl(g, x0 + 0.3, z0 + 0.33, 0.17, 0.01, 0.09, M.black);
-  cyl(g, x0 + 0.3, z0 + 0.33, 0.06, 0.1, 0.012, M.metal);
-  // low flap door (open underneath) + tall upper doors
-  box(g, x0, f, W / 2 - 0.003, 0.02, 0.45, 1.75, M.white);
-  box(g, x0 + W / 2 + 0.003, f, W / 2 - 0.003, 0.02, 0.45, 1.75, M.white);
-  box(g, x0 + W / 2 - 0.04, f + 0.02, 0.012, 0.01, 1.05, 0.3, M.oak); box(g, x0 + W / 2 + 0.028, f + 0.02, 0.012, 0.01, 1.05, 0.3, M.oak);
-}
-hinged(5.33, 0.735, 0.6, 0, -Math.PI / 2, '로봇청소기 칸 문', doorMat, { y0: 0.12, h: 0.29 });
-{
-  const g = item('책장 (책상 오른쪽)', 'W700 × D350 × H2000 · 아래 2칸 도어',
+  const g = item('책장 (책상 오른쪽)', 'W700 × D350 × H2000 · 블랙 프레임 · 포레스트 그린 하부 도어',
     '책상 오른쪽, 욕실 쪽 벽 끝에 깊이가 얕은 책장(D350)을 세웠습니다. 책상에서 몸만 돌리면 책을 꺼낼 수 있고, 소파 끝과는 스피커 하나 들어갈 만큼 떨어져 있습니다. 아래 두 칸은 문을 달아 서류와 케이블을 가립니다.');
+  const BK = new THREE.MeshStandardMaterial({ color: '#202021', roughness: 0.55 }), GR = new THREE.MeshStandardMaterial({ color: '#2f4a3f', roughness: 0.45 });
   const bi = new THREE.Group(); bi.position.set(16.96, 0, 3.97); bi.rotation.y = Math.PI; g.add(bi);
-  box(bi, 8.13, 0.03, 0.7, 0.35, 0, 0.05, M.white);
-  for (const x of [8.13, 8.8]) box(bi, x, 0.03, 0.03, 0.35, 0, 2.0, M.white);
-  box(bi, 8.13, 0.03, 0.7, 0.02, 0, 2.0, M.white);
-  for (const y of [0.4, 0.8, 1.2, 1.6, 1.97]) box(bi, 8.13, 0.03, 0.7, 0.35, y, 0.03, M.oak);
-  box(bi, 8.15, 0.375, 0.33, 0.008, 0.05, 0.73, M.white2); box(bi, 8.49, 0.375, 0.33, 0.008, 0.05, 0.73, M.white2);
+  box(bi, 8.13, 0.03, 0.7, 0.35, 0, 0.05, BK);
+  for (const x of [8.13, 8.8]) box(bi, x, 0.03, 0.03, 0.35, 0, 2.0, BK);
+  box(bi, 8.13, 0.03, 0.7, 0.02, 0, 2.0, BK);
+  for (const y of [0.4, 0.8, 1.2, 1.6, 1.97]) box(bi, 8.13, 0.03, 0.7, 0.35, y, 0.03, BK);
+  box(bi, 8.15, 0.375, 0.33, 0.008, 0.05, 0.73, GR); box(bi, 8.49, 0.375, 0.33, 0.008, 0.05, 0.73, GR);
   const cols = [M.white2, M.fabric2, M.sage, M.linen]; let k = 0;
   for (const y of [0.83, 1.23, 1.63]) for (let x = 8.18; x < 8.76; x += 0.06) { if (Math.random() < 0.3) continue; box(bi, x, 0.08, 0.045, 0.24, y, 0.2 + Math.random() * 0.1, cols[k++ % 4]); }
 }
@@ -1015,8 +1012,8 @@ function hanger(g, x0, z0, w, d, along, opt = {}) {
   box(g, 6.43, 5.43, 0.64, 0.51, 0.8, 0.06, M.ceramic);
   box(g, 6.53, 5.925, 0.44, 0.012, 1.08, 0.72, M.mirror);   // portrait frameless mirror
   // washer + dryer stack
-  box(g, 7.98, 4.08, 0.82, 0.74, 0, 0.85, M.appliance);
-  box(g, 7.98, 4.08, 0.82, 0.74, 0.87, 0.85, M.appliance);
+  box(g, 7.98, 4.08, 0.82, 0.74, 0, 0.85, M.wash2);      // washer
+  box(g, 7.98, 4.08, 0.82, 0.74, 0.87, 0.85, M.wash1);   // dryer
   for (const y of [0.42, 1.29]) { const d = new THREE.Mesh(new THREE.CircleGeometry(0.2, 24), M.black); d.rotation.y = -Math.PI / 2; d.position.set(7.975, y, 4.45); g.add(d); }
   box(g, 7.98, 4.06, 0.85, 0.35, 1.9, 0.03, M.oak);
   box(g, 8.1, 4.12, 0.12, 0.2, 1.93, 0.22, M.white2);
@@ -1225,7 +1222,7 @@ const decor = new THREE.Group(); scene.add(decor);
   box(decor, 1.6, 7.66, 1.65, 0.04, 0.0165, 0.002, M.sage, false); box(decor, 1.6, 8.09, 1.65, 0.04, 0.0165, 0.002, M.sage, false);
   box(decor, 4.28, 8.32, 0.8, 0.5, 0.005, 0.012, mm('#b9ab95'), false);        // entrance mat
   box(decor, 6.45, 4.95, 0.6, 0.4, 0.004, 0.012, mm('#ece6da'), false);        // bath mat
-  box(decor, 8.05, 0.45, 0.65, 0.5, 0.435, 0.03, mm('#d9c9b0'));                // throw on sofa
+  box(decor, 8.05, 0.8, 0.65, 0.5, 0.435, 0.03, mm('#d9c9b0'));                // throw on sofa
 }
 
 // ================= STYLE VARIANTS (same room sizes, different furniture forms) =================
@@ -1245,7 +1242,7 @@ M.marble = new THREE.MeshStandardMaterial({ color: '#ffffff', map: marbleTex, ro
 M.walnut = new THREE.MeshStandardMaterial({ color: '#6b4a33', map: grainTex, roughness: 0.5 });
 M.rugLux = new THREE.MeshStandardMaterial({ color: '#5a524b', roughness: 1 });
 const kc = ['#f6b8a3', '#a8d5c6', '#f7d87a', '#a9c6ea'].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }));
-const styleGroups = { scandi: [], lux: [], family: [], hiphop: [] };
+const styleGroups = { scandi: [], lux: [], family: [], hiphop: [], star: [] };
 styleGroups.scandi.push(items.find(g => g.userData.name.startsWith('원목 다이닝 테이블')));
 
 // ----- modern luxury: marble dining table, velvet chairs, brass dome pendant, lounge chair
@@ -1428,7 +1425,43 @@ function hipChair(parent, x, z, rotY) {
   cyl(g, 5.8, 2.95, 0.035, 1.47, 0.16, M.gold, 0.035);
   styleGroups.hiphop.push(g);
 }
-for (const k of ['lux', 'family', 'hiphop']) styleGroups[k].forEach(g => g.visible = false);
+// ----- ⭐️ : forest-green leather 3-seat sofa replaces the fabric sofa in the multi-room
+{
+  const g = item('3인용 가죽 소파 · 포레스트 그린 (⭐️) + 스툴', 'W2100 × D950 × H920 (헤드레스트 포함) · 실리콘 비건가죽 · 개별 헤드레스트 · 메탈 다리 · 같은 가죽 스툴 450×450',
+    '⭐️ 스타일에서는 멀티방 사선 벽에 포레스트 그린 가죽 3인용 소파를 둡니다. 세탁기 아래칸과 같은 짙은 녹색이 흰 벽과 연베이지 가구 사이에서 무게중심이 되고, 다리가 드러난 가벼운 형태라 방이 좁아 보이지 않습니다. 좌석마다 헤드레스트를 따로 세울 수 있어 영화 볼 때 목이 편합니다.');
+  const L = new THREE.MeshStandardMaterial({ color: '#2f4a3f', roughness: 0.48, metalness: 0.05 });
+  const L2 = new THREE.MeshStandardMaterial({ color: '#3b5a4d', roughness: 0.5 });
+  const leg = new THREE.MeshStandardMaterial({ color: '#3a3836', roughness: 0.4, metalness: 0.7 });
+  const sf = new THREE.Group(); sf.position.set(8.95, 0, -5.83); sf.rotation.y = -Math.PI / 2; g.add(sf);
+  const x0 = 6.45, z0 = 0.1, W = 2.1, D = 0.95, aw = 0.2;
+  for (const [x, z] of [[x0 + 0.08, z0 + 0.08], [x0 + W - 0.1, z0 + 0.08], [x0 + 0.08, z0 + D - 0.1], [x0 + W - 0.1, z0 + D - 0.1]]) box(sf, x, z, 0.02, 0.02, 0, 0.12, leg);
+  box(sf, x0, z0, W, D, 0.12, 0.2, L);
+  for (const ax of [x0, x0 + W - aw]) {
+    box(sf, ax, z0, aw, D, 0.12, 0.4, L);
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(aw / 2, aw / 2, D, 20), L);
+    r.rotation.x = Math.PI / 2; r.position.set(ax + aw / 2, 0.52, z0 + D / 2); sf.add(r);
+  }
+  box(sf, x0 + aw, z0, W - 2 * aw, 0.22, 0.32, 0.42, L);
+  const cw = (W - 2 * aw) / 3;
+  for (let i = 0; i < 3; i++) {
+    const cx = x0 + aw + i * cw;
+    box(sf, cx + 0.006, z0 + 0.22, cw - 0.012, D - 0.23, 0.32, 0.13, L);        // seat cushion
+    box(sf, cx + 0.01, z0 + 0.03, cw - 0.02, 0.2, 0.74, 0.18, L);               // headrest
+  }
+  box(sf, x0 + aw + 0.1, z0 + 0.24, 0.48, 0.12, 0.45, 0.34, L2);
+  box(sf, x0 + W - aw - 0.58, z0 + 0.24, 0.48, 0.12, 0.45, 0.34, L2);
+  box(g, 6.3, 1.0, 1.5, 1.6, 0.004, 0.012, new THREE.MeshStandardMaterial({ color: '#e7dfd1', roughness: 1 }), false);
+  // square leather stool, same green as the sofa
+  box(g, 7.08, 0.8, 0.45, 0.45, 0.12, 0.3, L); box(g, 7.1, 0.82, 0.41, 0.41, 0.42, 0.02, L2);
+  for (const [x, z] of [[7.1, 0.82], [7.51, 0.82], [7.1, 1.23], [7.51, 1.23]]) box(g, x, z, 0.02, 0.02, 0, 0.12, leg);
+  styleGroups.star.push(g);
+}
+for (const k of ['lux', 'family', 'hiphop', 'star']) styleGroups[k].forEach(g => g.visible = false);
+{ // shared items: the oak dining table also appears in ⭐️, the fabric sofa in every style except ⭐️
+  styleGroups.star.push(styleGroups.scandi[0]);
+  const sofa = items.find(g => g.userData.name.startsWith('4인용 패브릭 소파'));
+  for (const k of ['scandi', 'lux', 'family', 'hiphop']) styleGroups[k].push(sofa);
+}
 
 // ================= CURTAINS =================
 const foldTex = canvasTex((c, sz) => {
@@ -1458,7 +1491,7 @@ curtain('거실 통창 린넨 쉬어 커튼', '레일 W2100 · 바닥까지 · �
   '통창 앞에는 햇빛을 부드럽게 거르는 얇은 린넨 커튼을 달았습니다. 닫아도 밝고, 열면 양옆으로 모여 통창 전체가 드러납니다. 오른쪽 끝은 티 캐비닛이 있어 레일을 그 앞에서 끝냈습니다. 위 🪟 버튼이나 커튼을 탭하면 집 안 커튼이 모두 열리고 닫힙니다.',
   'x', 1.93, 2.68, 4.78, 0.02, 2.33, M.cSheer);
 curtain('멀티방 린넨 암막 커튼', '레일 W2700 · 창턱 길이 · 린넨 겉감 + 암막 안감',
-  '멀티방 창에는 겉은 린넨, 안은 암막 안감인 커튼을 달았습니다. 창 아래 화장대와 서랍장에 걸리지 않게 창턱 길이로 맞췄습니다. 영화 볼 때 방을 어둡게 하고, 서남향 오후 햇빛과 열기를 막습니다.',
+  '멀티방 창에는 겉은 린넨, 안은 암막 안감인 커튼을 달았습니다. 창 아래 수납장에 걸리지 않게 창턱 길이로 맞췄습니다. 영화 볼 때 방을 어둡게 하고, 서남향 오후 햇빛과 열기를 막습니다.',
   'x', 0.07, 5.4, 8.1, 0.98, 2.33, M.cBlack);
 M.cNight = new THREE.MeshStandardMaterial({ color: '#1c1c1e', map: foldTex, roughness: 0.95 });
 curtain('안방 블랙 암막 커튼', '레일 W2150 · 창턱 아래까지 · 블랙 암막 (차광 99% 이상 권장)',
@@ -1734,6 +1767,7 @@ SCREEN.hiphop = screenCanvas((g, W, H) => {        // west-coast sunset, retro s
 SCREEN.scandi = new THREE.TextureLoader().load('screen-casual-4.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; invalidate(); });
 SCREEN.scandi.colorSpace = THREE.SRGBColorSpace;
 M.screen.map = SCREEN.scandi;
+SCREEN.star = SCREEN.scandi;
 
 // ---------- style presets ----------
 var styleExp = 1, styleSun = '#ffdcae';
@@ -1749,9 +1783,12 @@ const STYLES = {
     floor: [1.03, 1.0, 0.95], tile: '#fffaf2', marble: false, brass: false },
   hiphop: { name: '힙합', sub: '90s 웨스트·이스트코스트 · 레코딩 스튜디오 · 그래피티 · 골드', exp: 1.05, sun: '#ffcf9a', light: '#ffb27a', shade: '#ff5fd0', door: '#1d1d1f',
     c: { wall: '#55524f', oak: '#4a3f39', oakD: '#2d2623', white: '#2b2b2d', white2: '#3e3e42', fabric: '#222225', fabric2: '#b23a2f', linen: '#2f2f33', sage: '#c9a227', sageCab: '#1f1f21', sageCab2: '#141415', top: '#3a3a3d', rug: '#3e2f55', cLinen: '#2f2f33', cBlack: '#1e1e20', cSheer: '#7a7480' },
-    floor: '#6f6964', tile: '#6a6a70', marble: false, brass: true }
+    floor: '#6f6964', tile: '#6a6a70', marble: false, brass: true },
+  star: { name: '⭐️', sub: '화이트 벽 · 우드 포인트 · 연베이지 가구 · 포레스트 그린', exp: 1.03, sun: '#ffe2bd', light: '#ffd6a8', shade: '#ffcb8e', door: '#f4efe7',
+    c: { wall: '#f8f7f4', oak: '#ffffff', oakD: '#c49a72', white: '#f5f0e7', white2: '#e9e1d4', fabric: '#ebe3d5', fabric2: '#2f4a3f', linen: '#f6f1e8', sage: '#3e5c4f', sageCab: '#ebe4d7', sageCab2: '#e0d7c7', top: '#f6f4f0', rug: '#ece5d8', cLinen: '#f1eadf', cBlack: '#34493f', cSheer: '#fbf8f1', wash1: '#ebe4d6', wash2: '#34493f' },
+    floor: [1.06, 1.03, 0.98], tile: '#ffffff', marble: true, brass: true }
 };
-let curStyle = 'scandi';
+let curStyle = 'star';
 const setCol = (m, c) => Array.isArray(c) ? m.color.setRGB(...c) : m.color.set(c);
 const topMarble = marbleTex.clone(); topMarble.needsUpdate = true; topMarble.repeat.set(0.6, 0.6);
 function applyStyle(k) {
@@ -1770,7 +1807,10 @@ function applyStyle(k) {
   M.screen.map = SCREEN[k]; M.screen.needsUpdate = true;
   roomLights.forEach(l => l.color.set(st.light)); M.shade.emissive.set(st.shade);
   styleExp = st.exp; styleSun = st.sun;
-  for (const [key, gs] of Object.entries(styleGroups)) gs.forEach(g => g.visible = key === k);
+  const vis = new Map();
+  for (const [key, gs] of Object.entries(styleGroups)) gs.forEach(g => { if (!vis.has(g)) vis.set(g, new Set()); vis.get(g).add(key); });
+  vis.forEach((ks, g) => g.visible = ks.has(k));
+  setCol(M.wash1, st.c.wash1 || '#e6e5e2'); setCol(M.wash2, st.c.wash2 || '#e6e5e2');
   if (helper) { scene.remove(helper); helper = null; }
   applyNight(); applyLights(); invalidate(true);
   document.querySelectorAll('.sty').forEach(b => b.classList.toggle('on', b.dataset.s === k));
@@ -1789,6 +1829,8 @@ document.getElementById('styles').addEventListener('click', e => {
     setTimeout(() => fadeEl.classList.remove('on'), 80);
   }, 460);
 });
+
+applyStyle('star');   // default style
 
 // ---------- walk & tour ----------
 const EYE = 1.6, R = 0.25;
